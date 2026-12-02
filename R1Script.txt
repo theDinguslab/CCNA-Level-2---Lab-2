@@ -1,0 +1,69 @@
+DHCP Pool
+
+
+en
+clock set 13:00:00 16 July 2026
+conf t
+hostname R1xx
+no ip domain lookup
+enable secret cisco
+banner motd # NO UNAUTHORIZED ACCESS #
+end
+wr
+conf t
+line console 0
+ password class
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password class
+ login
+ exit
+end
+wr
+conf t
+interface GigabitEthernet0/0/1
+ ip address 10.10.20.1 255.255.255.252
+ no shutdown
+ exit
+end
+wr
+conf t
+ip route 0.0.0.0 0.0.0.0 10.10.20.2
+end
+wr
+conf t
+ip dhcp excluded-address 172.16.20.1 172.16.20.5
+end
+wr
+conf t
+ip dhcp excluded-address 172.16.20.249 172.16.20.254
+end 
+wr
+conf t
+ip dhcp pool Pool_1
+ network 172.16.20.0 255.255.255.0
+ default-router 172.16.20.1
+ domain-name company.com
+ lease   
+ exit
+end
+wr
+conf t
+ip dhcp excluded-address 172.18.76.1 172.18.76.5
+end
+wr
+conf t
+ip dhcp excluded-address 172.18.76.249 172.18.76.254
+end
+conf t
+ip dhcp pool Pool_2
+ network 172.18.76.0 255.255.255.0
+ default-router 172.18.76.1
+ domain-name company.com   
+ exit
+end
+wr
+end
+wr

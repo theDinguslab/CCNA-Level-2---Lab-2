@@ -1,0 +1,107 @@
+L3
+
+en
+clock set 13:00:00 16 July 2026
+conf t
+hostname L3xx
+no ip domain lookup
+enable secret cisco
+banner motd # NO UNAUTHORIZED ACCESS #
+end
+wr
+conf t
+line console 0
+ password class
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password class
+ login
+ exit
+end
+wr
+conf t
+vlan 200
+ name Projects
+ exit
+vlan 210
+ name Cafeteria
+ exit
+vlan 220
+ name Management
+ exit
+vlan 240
+ name Native
+ exit
+vlan 230
+ name Parking_Lot
+ exit
+end
+wr
+conf t
+ip routing
+end
+wr
+conf t
+interface range GigabitEthernet1/0/20, GigabitEthernet1/0/18
+ channel-group 2 mode active
+ no shutdown
+ exit
+end
+wr
+conf t
+interface Port-channel 2
+ switchport mode trunk
+ switchport trunk native vlan 240
+ switchport trunk allowed vlan 200,210,220,240,230
+ switchport nonegotiate
+ no shutdown
+ exit
+end
+wr
+conf t
+interface vlan 200
+ ip address 172.16.20.1 255.255.255.0
+ no shutdown
+ exit
+end
+wr
+conf t
+interface vlan 210
+ ip address 172.18.76.1 255.255.255.0
+ no shutdown
+ exit
+end
+wr
+conf t
+interface vlan 220
+ ip address 10.100.78.1 255.255.255.0
+ no shutdown
+ exit
+end
+wr
+conf t
+interface GigabitEthernet1/0/1
+ no switchport
+ ip address 10.10.20.2 255.255.255.252
+ no shutdown
+ exit
+end
+wr
+conf t
+interface vlan 200
+ ip helper-address 10.10.20.1
+ exit
+interface vlan 210
+ ip helper-address 10.10.20.1
+ exit
+end
+wr
+conf t
+spanning-tree mode rapid-pvst
+spanning-tree vlan 200,210,220,240,230 priority 4096
+end
+wr
+end 
+wr

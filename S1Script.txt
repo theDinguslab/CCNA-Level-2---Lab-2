@@ -1,0 +1,98 @@
+L2
+
+en
+clock set 13:00:00 16 July 2026
+conf t
+hostname S1xx
+no ip domain lookup
+enable secret cisco
+banner motd # NO UNAUTHORIZED ACCESS #
+end
+wr
+conf t
+line console 0
+ password class
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password class
+ login
+ exit
+end
+wr
+conf t
+vlan 200
+ name Projects
+ exit
+vlan 210
+ name Cafeteria
+ exit
+vlan 220
+ name Management
+ exit
+vlan 240
+ name Native
+ exit
+vlan 230
+ name Parking_Lot
+ exit
+end
+wr
+conf t
+interface range GigabitEthernet1/0/20 , GigabitEthernet1/0/18
+ channel-group 2 mode active
+ no shutdown
+ exit
+end
+wr
+conf t
+interface Port-channel 2
+ switchport mode trunk
+ switchport trunk native vlan 240
+ switchport trunk allowed vlan 200,210,220,240,230
+ switchport nonegotiate
+ no shutdown
+ exit
+end
+wr
+conf t
+interface vlan 220
+ ip address 10.100.78.10 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 10.100.78.1
+end
+wr
+conf t
+interface range GigabitEthernet1/0/5 - 10
+ switchport mode access
+ switchport access vlan 200
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+ exit
+end
+wr
+conf t
+interface range GigabitEthernet1/0/11 - 16
+ switchport mode access
+ switchport access vlan 210
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+ exit
+end
+wr
+conf t
+interface range GigabitEthernet1/0/17, GigabitEthernet1/0/19, GigabitEthernet1/0/21 - 24
+ switchport mode access
+ switchport access vlan 230
+ shutdown
+ exit
+end
+wr
+conf t
+spanning-tree mode rapid-pvst
+end
+wr
