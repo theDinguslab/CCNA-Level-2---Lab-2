@@ -1,10 +1,98 @@
-For use with any Cisco Network Appliance running K9 Cryptography (run SHOW VER to find this out)
+# CCNA Level 2 — DHCP and EtherChannel Lab
 
-Full configuration files for Cisco CCNA lab consisting of two switches and a router. One acting as a basic layer two switch with segmented VLANS, management SVIs & spanning tree protection,
-and another layer three switch connected to it with an etherchannel 2-cable port link between them for physical failover.
+![Status](https://img.shields.io/badge/status-verified-brightgreen)
+![Tested](https://img.shields.io/badge/tested-2026--12--01-brightgreen)
+![Platform](https://img.shields.io/badge/platform-Cisco%20IOS-blue)
 
-Router provides DHCP pools for both VLANS and uses router-on-a-stick topology and command structure to route traffic between them.
+Cisco configuration files for a CCNA lab featuring DHCP, VLAN segmentation, Router-on-a-Stick routing, EtherChannel, Spanning Tree protections, and Switch Virtual Interfaces (SVIs).
 
-WIll need access to Cisco CLI to implement. Best recommendation is a terminal emulator (Putty, Tera Term, MobaXTerm) connected via serial cable to console port.
+## Topology
 
-Tested and verified as of December 1, 2026
+- Two Cisco switches
+  - Layer 2 access switch
+  - Multilayer switch
+- One Cisco router
+- Two VLANs
+- Two-cable EtherChannel between switches
+
+## Features
+
+- Segmented VLANs
+- VLAN management interfaces using SVIs
+- Router-on-a-Stick inter-VLAN routing
+- DHCPv4 pools for each VLAN
+- EtherChannel with physical link redundancy
+- Spanning Tree protection
+- K9 cryptographic configuration support
+
+## Tested Environment
+
+Configurations are designed for Cisco network appliances running **K9 cryptography**.
+
+Verify the IOS/K9 feature set before using the configuration:
+
+```text
+show version
+```
+
+Tested and verified on **December 1, 2026**.
+
+## Requirements
+
+- Cisco IOS K9-capable appliances
+- Cisco CLI access
+- Console or network access
+- One of the following terminal programs:
+  - PuTTY
+  - Tera Term
+  - MobaXTerm
+- A serial console cable, if connecting through the console port
+
+## Usage
+
+1. Connect to the appliance through the console port or network.
+2. Enter privileged EXEC mode:
+
+```text
+enable
+```
+
+3. Enter global configuration mode:
+
+```text
+configure terminal
+```
+
+4. Review the configuration files in this repository.
+5. Apply the commands appropriate for the target appliance.
+6. Save the configuration:
+
+```text
+copy running-config startup-config
+```
+
+## Validation
+
+Useful verification commands include:
+
+```text
+show ip interface brief
+show vlan brief
+show interfaces trunk
+show etherchannel summary
+show spanning-tree
+show ip dhcp pool
+show ip route
+```
+
+## Security
+
+Do not publish passwords, community strings, private keys, or other sensitive information. Replace example credentials before deploying configurations in a production environment.
+
+## License
+
+Licensed under the MIT License
+
+## Acknowledgments
+
+Created as a CCNA laboratory project for Fanshawe College.
